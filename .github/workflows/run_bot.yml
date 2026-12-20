@@ -1,0 +1,22 @@
+name: TokenVerse Bot
+
+on:
+  schedule:
+    # 한국 시간 매일 오전 9시(UTC 0시), 오후 9시(UTC 12시) 실행
+    - cron: '0 0,12 * * *'
+  workflow_dispatch: # 내가 원할 때 수동으로도 버튼 눌러서 실행 가능
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install requests google-genai
+      - env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          CHAT_ID: ${{ secrets.CHAT_ID }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python bot.py
